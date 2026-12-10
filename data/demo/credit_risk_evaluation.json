@@ -1,0 +1,126 @@
+{
+  "uci_credit_default": {
+    "dataset": "uci_credit_default",
+    "best_model": "xgboost",
+    "artifact_path": "ml/credit_risk/saved_models/uci_credit_risk_v1.joblib",
+    "split_info": {
+      "strategy": "stratified_70_15_15",
+      "train_rows": 21000,
+      "val_rows": 4500,
+      "test_rows": 4500
+    },
+    "metrics": {
+      "logistic_regression": {
+        "roc_auc": 0.7553,
+        "pr_auc": 0.4959,
+        "precision": 0.4375,
+        "recall": 0.6185,
+        "f1": 0.5125,
+        "brier_score": 0.1926
+      },
+      "decision_tree": {
+        "roc_auc": 0.7688,
+        "pr_auc": 0.5207,
+        "precision": 0.4886,
+        "recall": 0.6004,
+        "f1": 0.5387,
+        "brier_score": 0.1846
+      },
+      "random_forest": {
+        "roc_auc": 0.7801,
+        "pr_auc": 0.5523,
+        "precision": 0.5025,
+        "recall": 0.6034,
+        "f1": 0.5484,
+        "brier_score": 0.1677
+      },
+      "xgboost": {
+        "roc_auc": 0.7822,
+        "pr_auc": 0.5638,
+        "precision": 0.4615,
+        "recall": 0.6376,
+        "f1": 0.5354,
+        "brier_score": 0.1765
+      },
+      "lightgbm": {
+        "roc_auc": 0.7788,
+        "pr_auc": 0.5546,
+        "precision": 0.4721,
+        "recall": 0.6195,
+        "f1": 0.5358,
+        "brier_score": 0.1705
+      },
+      "xgboost_calibrated": {
+        "roc_auc": 0.7811,
+        "pr_auc": 0.5454,
+        "precision": 0.6661,
+        "recall": 0.3665,
+        "f1": 0.4728,
+        "brier_score": 0.1343,
+        "calibration_method": "isotonic"
+      }
+    }
+  },
+  "lending_club": {
+    "dataset": "lending_club",
+    "best_model": "xgboost",
+    "artifact_path": "ml/credit_risk/saved_models/lending_club_credit_risk_v1.joblib",
+    "split_info": {
+      "strategy": "chronological_2014_2016_train_2017_val_2018_test",
+      "train_rows": 159613,
+      "val_rows": 30307,
+      "test_rows": 10080
+    },
+    "metrics": {
+      "logistic_regression": {
+        "roc_auc": 0.7003,
+        "pr_auc": 0.2783,
+        "precision": 0.2636,
+        "recall": 0.5938,
+        "f1": 0.3651,
+        "brier_score": 0.2094
+      },
+      "decision_tree": {
+        "roc_auc": 0.6911,
+        "pr_auc": 0.2737,
+        "precision": 0.2418,
+        "recall": 0.6562,
+        "f1": 0.3533,
+        "brier_score": 0.2168
+      },
+      "random_forest": {
+        "roc_auc": 0.7077,
+        "pr_auc": 0.289,
+        "precision": 0.2656,
+        "recall": 0.5913,
+        "f1": 0.3665,
+        "brier_score": 0.1972
+      },
+      "xgboost": {
+        "roc_auc": 0.7105,
+        "pr_auc": 0.2973,
+        "precision": 0.2628,
+        "recall": 0.6448,
+        "f1": 0.3734,
+        "brier_score": 0.2071
+      },
+      "lightgbm": {
+        "roc_auc": 0.7088,
+        "pr_auc": 0.2953,
+        "precision": 0.2579,
+        "recall": 0.6366,
+        "f1": 0.3671,
+        "brier_score": 0.2073
+      },
+      "xgboost_calibrated": {
+        "roc_auc": 0.7104,
+        "pr_auc": 0.2949,
+        "precision": 0.4053,
+        "recall": 0.0957,
+        "f1": 0.1549,
+        "brier_score": 0.1273,
+        "calibration_method": "isotonic"
+      }
+    }
+  }
+}

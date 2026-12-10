@@ -1,0 +1,76 @@
+business_id,business_name,industry,business_location,business_start_date,initial_cash_balance,scenario
+SME001,Shree Enterprises 01,Wholesale,"Mumbai, Maharashtra",2017-10-21,1337821.49,Delayed Payments
+SME002,Aarav Industries 02,Wholesale,"Indore, Madhya Pradesh",2019-11-08,1288242.65,Seasonal
+SME003,Sunrise Manufacturing 03,Manufacturing,"Bengaluru, Karnataka",2018-02-13,519157.92,Declining
+SME004,BluePeak Foods 04,Retail,"Bengaluru, Karnataka",2016-05-16,702217.47,Healthy
+SME005,Sahyadri Industries 05,Professional Services,"Mumbai, Maharashtra",2017-05-03,1395733.57,Healthy
+SME006,Prime Manufacturing 06,Professional Services,"Surat, Gujarat",2018-08-12,1578351.49,High Expenses
+SME007,BluePeak Foods 07,Textiles,"Nagpur, Maharashtra",2018-05-10,478611.06,Liquidity Stressed
+SME008,Shree Retail 08,Professional Services,"Coimbatore, Tamil Nadu",2023-07-14,1004128.9,High Expenses
+SME009,Evergreen Foods 09,Wholesale,"Bengaluru, Karnataka",2022-10-22,351572.36,Delayed Payments
+SME010,Vertex Enterprises 10,Textiles,"Coimbatore, Tamil Nadu",2017-01-21,587036.18,Declining
+SME011,Sahyadri Foods 11,Professional Services,"Hyderabad, Telangana",2016-01-26,1547616.09,Healthy
+SME012,Vertex Manufacturing 12,Wholesale,"Pune, Maharashtra",2021-11-26,313142.36,Liquidity Stressed
+SME013,Aarav Retail 13,Wholesale,"Jaipur, Rajasthan",2021-12-15,546063.83,High Expenses
+SME014,Evergreen Industries 14,Healthcare,"Jaipur, Rajasthan",2021-01-03,1074911.69,Declining
+SME015,Nova Enterprises 15,Healthcare,"Pune, Maharashtra",2017-06-11,514604.36,High Expenses
+SME016,Nova Services 16,Food & Beverage,"Mumbai, Maharashtra",2022-08-01,1296889.38,Seasonal
+SME017,Shree Traders 17,Construction,"Jaipur, Rajasthan",2022-10-08,1342825.54,Delayed Payments
+SME018,Prime Industries 18,Professional Services,"Nashik, Maharashtra",2022-07-22,1163182.36,Delayed Payments
+SME019,Prime Foods 19,Healthcare,"Ahmedabad, Gujarat",2022-07-04,830717.26,High Expenses
+SME020,Vertex Industries 20,Wholesale,"Ahmedabad, Gujarat",2016-12-03,1644164.53,Seasonal
+SME021,Vertex Traders 21,Manufacturing,"Bengaluru, Karnataka",2016-02-18,630353.81,Seasonal
+SME022,Prime Solutions 22,Manufacturing,"Mumbai, Maharashtra",2023-01-23,1136266.13,Declining
+SME023,Shree Enterprises 23,Manufacturing,"Delhi, India",2021-09-15,540132.0,Delayed Payments
+SME024,Sunrise Retail 24,Healthcare,"Delhi, India",2022-09-19,962017.16,Healthy
+SME025,Vertex Industries 25,Retail,"Nagpur, Maharashtra",2023-02-10,711375.15,High Expenses
+SME026,BluePeak Traders 26,Construction,"Indore, Madhya Pradesh",2019-10-21,1203044.06,Liquidity Stressed
+SME027,Nova Enterprises 27,Textiles,"Ahmedabad, Gujarat",2018-06-24,727281.08,Liquidity Stressed
+SME028,Sunrise Services 28,Manufacturing,"Indore, Madhya Pradesh",2020-03-05,261918.12,Delayed Payments
+SME029,Sunrise Solutions 29,Professional Services,"Coimbatore, Tamil Nadu",2016-06-15,666722.1,Seasonal
+SME030,Prime Foods 30,Retail,"Bengaluru, Karnataka",2016-10-03,630632.08,High Expenses
+SME031,Vertex Enterprises 31,Wholesale,"Ahmedabad, Gujarat",2020-04-02,723768.12,Seasonal
+SME032,Sahyadri Traders 32,Wholesale,"Bengaluru, Karnataka",2022-05-22,1182818.93,Healthy
+SME033,Urban Traders 33,Wholesale,"Coimbatore, Tamil Nadu",2022-07-26,1726165.98,Declining
+SME034,Sahyadri Enterprises 34,Textiles,"Indore, Madhya Pradesh",2019-09-12,1418989.63,Seasonal
+SME035,Sahyadri Traders 35,Construction,"Pune, Maharashtra",2023-09-05,1687028.83,Delayed Payments
+SME036,Vertex Solutions 36,Professional Services,"Delhi, India",2021-02-10,624021.79,Seasonal
+SME037,Nova Foods 37,Wholesale,"Jaipur, Rajasthan",2018-12-15,833420.69,Healthy
+SME038,Aarav Enterprises 38,Retail,"Nagpur, Maharashtra",2017-01-08,1146856.86,Healthy
+SME039,BluePeak Solutions 39,Manufacturing,"Surat, Gujarat",2016-12-14,1106120.96,Delayed Payments
+SME040,Evergreen Services 40,Manufacturing,"Nagpur, Maharashtra",2017-11-11,1053541.98,High Expenses
+SME041,Sahyadri Services 41,Food & Beverage,"Surat, Gujarat",2019-02-23,1674658.08,Healthy
+SME042,Sunrise Traders 42,Wholesale,"Coimbatore, Tamil Nadu",2022-10-13,1548495.7,Delayed Payments
+SME043,Evergreen Retail 43,Wholesale,"Surat, Gujarat",2018-07-05,484383.83,Seasonal
+SME044,BluePeak Solutions 44,Food & Beverage,"Bengaluru, Karnataka",2017-02-18,1655126.0,Seasonal
+SME045,Evergreen Traders 45,Retail,"Coimbatore, Tamil Nadu",2018-03-06,660033.73,High Expenses
+SME046,Sahyadri Traders 46,Wholesale,"Indore, Madhya Pradesh",2017-12-24,1289005.9,Healthy
+SME047,Vertex Foods 47,Manufacturing,"Surat, Gujarat",2021-12-22,1786666.63,Healthy
+SME048,Aarav Traders 48,Manufacturing,"Indore, Madhya Pradesh",2019-03-18,470237.0,Liquidity Stressed
+SME049,Nova Foods 49,Professional Services,"Surat, Gujarat",2018-03-01,1393358.39,Declining
+SME050,Sunrise Industries 50,Food & Beverage,"Coimbatore, Tamil Nadu",2023-01-15,1438839.64,Liquidity Stressed
+SME051,Nova Retail 51,Textiles,"Mumbai, Maharashtra",2021-09-02,1506883.98,High Expenses
+SME052,Sunrise Manufacturing 52,Professional Services,"Bengaluru, Karnataka",2021-10-16,714653.3,Seasonal
+SME053,Evergreen Services 53,Construction,"Mumbai, Maharashtra",2021-10-21,1026262.2,Declining
+SME054,Prime Enterprises 54,Retail,"Bengaluru, Karnataka",2019-08-23,1483938.65,Delayed Payments
+SME055,BluePeak Solutions 55,Healthcare,"Indore, Madhya Pradesh",2023-08-03,1431141.82,Declining
+SME056,Vertex Traders 56,Textiles,"Bengaluru, Karnataka",2016-08-25,1498489.97,Delayed Payments
+SME057,Aarav Services 57,Healthcare,"Jaipur, Rajasthan",2017-05-04,1649264.43,Healthy
+SME058,Prime Solutions 58,Textiles,"Nashik, Maharashtra",2023-07-16,865825.08,Liquidity Stressed
+SME059,Sunrise Solutions 59,Food & Beverage,"Jaipur, Rajasthan",2021-02-25,751040.6,Healthy
+SME060,BluePeak Traders 60,Wholesale,"Jaipur, Rajasthan",2016-09-14,959410.48,Declining
+SME061,Shree Enterprises 61,Healthcare,"Hyderabad, Telangana",2020-09-15,471711.84,Declining
+SME062,Urban Industries 62,Wholesale,"Ahmedabad, Gujarat",2023-02-14,1697329.08,Liquidity Stressed
+SME063,Aarav Solutions 63,Healthcare,"Bengaluru, Karnataka",2019-02-14,306008.04,Liquidity Stressed
+SME064,Vertex Services 64,Food & Beverage,"Ahmedabad, Gujarat",2022-04-17,714302.84,Liquidity Stressed
+SME065,BluePeak Manufacturing 65,Construction,"Ahmedabad, Gujarat",2023-08-13,686987.49,Liquidity Stressed
+SME066,Nova Solutions 66,Wholesale,"Ahmedabad, Gujarat",2023-07-11,1336704.63,Healthy
+SME067,Evergreen Foods 67,Food & Beverage,"Ahmedabad, Gujarat",2016-02-03,827461.2,High Expenses
+SME068,Evergreen Foods 68,Food & Beverage,"Delhi, India",2023-05-15,1688436.35,Healthy
+SME069,Vertex Traders 69,Food & Beverage,"Pune, Maharashtra",2023-04-04,1165605.78,Healthy
+SME070,Urban Enterprises 70,Healthcare,"Indore, Madhya Pradesh",2016-05-08,1162702.83,Healthy
+SME071,Nova Enterprises 71,Professional Services,"Nagpur, Maharashtra",2022-07-08,1162964.71,Seasonal
+SME072,Nova Industries 72,Retail,"Jaipur, Rajasthan",2023-07-15,1272127.46,Declining
+SME073,Vertex Enterprises 73,Wholesale,"Bengaluru, Karnataka",2016-10-04,1168567.36,Declining
+SME074,Sunrise Industries 74,Retail,"Delhi, India",2017-04-21,682597.23,Healthy
+SME075,Nova Industries 75,Retail,"Nagpur, Maharashtra",2018-01-05,412209.94,Healthy

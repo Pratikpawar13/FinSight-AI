@@ -33,6 +33,16 @@ class Settings:
         return f"{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
 
 
+def _normalize_database_url(url: str) -> str:
+    """Normalize postgres:// or postgresql:// URLs to SQLAlchemy's psycopg v3 dialect."""
+    cleaned = url.strip()
+    if cleaned.startswith("postgres://"):
+        return "postgresql+psycopg://" + cleaned[len("postgres://") :]
+    if cleaned.startswith("postgresql://"):
+        return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+    return cleaned
+
+
 def _build_database_url(
     explicit_url: str,
     host: str,
@@ -42,7 +52,7 @@ def _build_database_url(
     password: str,
 ) -> str:
     if explicit_url.strip():
-        return explicit_url.strip()
+        return _normalize_database_url(explicit_url)
     encoded_user = quote_plus(user)
     encoded_password = quote_plus(password)
     return f"postgresql+psycopg://{encoded_user}:{encoded_password}@{host}:{port}/{db}"

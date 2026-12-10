@@ -45,6 +45,7 @@ def run_synthetic_sme_pipeline(
     raw_dir: Path,
     processed_dir: Path,
     load_to_db: bool = True,
+    write_parquet: bool = True,
 ) -> dict[str, Any]:
     """Incrementally ingest, validate, deduplicate, and aggregate Synthetic SME tables."""
     source_dataset = "synthetic_sme"
@@ -391,19 +392,20 @@ def run_synthetic_sme_pipeline(
         else:
             daily_cf = build_sme_daily_cashflow(biz, txn, rep)
 
-        # Save cleaned Parquet snapshots
-        out_dir = processed_dir / source_dataset
-        out_dir.mkdir(parents=True, exist_ok=True)
-        biz.to_parquet(out_dir / "businesses_clean.parquet", index=False)
-        txn.to_parquet(out_dir / "transactions_clean.parquet", index=False)
-        inv.to_parquet(out_dir / "invoices_clean.parquet", index=False)
-        loans.to_parquet(out_dir / "loans_clean.parquet", index=False)
-        rep.to_parquet(out_dir / "loan_repayments_clean.parquet", index=False)
-        if not load_to_db:
-            daily_cf.to_parquet(out_dir / "sme_daily_cashflow.parquet", index=False)
-        else:
-            full_daily = pd.read_sql(select(models.SmeDailyCashflowModel), session.bind)
-            full_daily.to_parquet(out_dir / "sme_daily_cashflow.parquet", index=False)
+        # Save cleaned Parquet snapshots when enabled (skipped in lean cloud deploy bootstrap)
+        if write_parquet:
+            out_dir = processed_dir / source_dataset
+            out_dir.mkdir(parents=True, exist_ok=True)
+            biz.to_parquet(out_dir / "businesses_clean.parquet", index=False)
+            txn.to_parquet(out_dir / "transactions_clean.parquet", index=False)
+            inv.to_parquet(out_dir / "invoices_clean.parquet", index=False)
+            loans.to_parquet(out_dir / "loans_clean.parquet", index=False)
+            rep.to_parquet(out_dir / "loan_repayments_clean.parquet", index=False)
+            if not load_to_db:
+                daily_cf.to_parquet(out_dir / "sme_daily_cashflow.parquet", index=False)
+            else:
+                full_daily = pd.read_sql(select(models.SmeDailyCashflowModel), session.bind)
+                full_daily.to_parquet(out_dir / "sme_daily_cashflow.parquet", index=False)
 
         checks.append(
             QualityCheckResult(

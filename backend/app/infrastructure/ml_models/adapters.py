@@ -36,7 +36,7 @@ def _load_joblib_safe(path: Path) -> Any:
         raise ModelArtifactError(f"Failed to load model artifact {path.name}: {exc}") from exc
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=1)
 def get_credit_risk_artifact(dataset_schema: str) -> dict[str, Any]:
     if dataset_schema == "uci_credit_default":
         path = BASE_DIR / "ml/credit_risk/saved_models/uci_credit_risk_v1.joblib"
@@ -163,7 +163,8 @@ class MlInferenceAdapter:
 
     @staticmethod
     def load_evaluation_summary(filename: str) -> dict[str, Any] | None:
-        path = BASE_DIR / "data" / "processed" / "eda" / filename
-        if not path.exists():
-            return None
-        return json.loads(path.read_text(encoding="utf-8"))
+        for folder in (BASE_DIR / "data" / "processed" / "eda", BASE_DIR / "data" / "demo"):
+            path = folder / filename
+            if path.exists():
+                return json.loads(path.read_text(encoding="utf-8"))
+        return None

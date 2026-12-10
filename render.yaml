@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: finsight-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: DATABASE_URL
+        sync: false

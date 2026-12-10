@@ -2,10 +2,14 @@
 data/raw/
 data/processed/
 
-# Model binaries
+# Model binaries (keep compact v1 inference bundles for cloud deployment; exclude heavy/scratch binaries)
 *.pkl
-*.joblib
 *.h5
+*.joblib
+!ml/anomaly_detection/saved_models/*.joblib
+!ml/cashflow/saved_models/*.joblib
+!ml/credit_risk/saved_models/*.joblib
+!ml/transaction_classification/saved_models/*.joblib
 
 # Environment variables and secrets
 .env

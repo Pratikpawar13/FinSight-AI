@@ -3,7 +3,7 @@
 from fastapi.testclient import TestClient
 
 from app.application.use_cases.check_health import CheckSystemHealthUseCase
-from app.config import Settings, get_settings
+from app.config import Settings, _normalize_database_url, get_settings
 from app.domain.entities.workspace import WorkspaceContext, WorkspaceRole
 from app.main import create_app
 from app.presentation.api.v1.health import get_health_use_case
@@ -105,3 +105,18 @@ def test_workspace_context_defaults() -> None:
     assert ctx.workspace_id == "default"
     assert ctx.active_role == WorkspaceRole.SME_OWNER
     assert ctx.user_id is None
+
+
+def test_normalize_database_url_for_cloud_postgres() -> None:
+    assert (
+        _normalize_database_url("postgres://u:p@host:5432/db?sslmode=require")
+        == "postgresql+psycopg://u:p@host:5432/db?sslmode=require"
+    )
+    assert (
+        _normalize_database_url("postgresql://u:p@host/db")
+        == "postgresql+psycopg://u:p@host/db"
+    )
+    assert (
+        _normalize_database_url("postgresql+psycopg://u:p@host/db")
+        == "postgresql+psycopg://u:p@host/db"
+    )

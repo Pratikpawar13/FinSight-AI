@@ -79,6 +79,7 @@ cd backend
 ## Documentation Index
 
 - [Local Setup Guide](docs/local_setup.md)
+- [Free Cloud Deployment Guide (Render + Neon/Aiven)](docs/deployment.md)
 - [Data Pipeline & Unified Cash Flow Methodology](docs/data_pipeline.md)
 - [EDA & Feature Engineering Leakage Audit](docs/eda_and_features.md)
 - [ML Evaluation & Limitations](docs/ml_evaluation.md)
