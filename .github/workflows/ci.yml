@@ -1,0 +1,74 @@
+name: FinSight AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: finsight_db
+          POSTGRES_USER: finsight_user
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      APP_ENV: ci
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: finsight_db
+      POSTGRES_USER: finsight_user
+      POSTGRES_PASSWORD: ci_test_password
+      DATABASE_URL: postgresql+psycopg://finsight_user:ci_test_password@localhost:5432/finsight_db
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Initialize PostgreSQL schema
+        working-directory: backend
+        run: python -m app.infrastructure.database.init_db
+
+      - name: Run unit, ETL, feature, and DB API tests (excluding gitignored-model/data tests)
+        working-directory: backend
+        run: |
+          pytest -v -k "not test_uci_credit_risk_inference_and_shap and not test_lending_club_credit_risk_inference_and_shap and not test_cashflow_forecast_and_delayed_payment_scenario and not test_transaction_classifier_and_anomaly_scorer and not test_live_end_to_end_business_health_forecast_and_alerts and not test_uci_prediction_and_human_feedback_routes"
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies and build React frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build

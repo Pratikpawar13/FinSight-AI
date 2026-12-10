@@ -1,0 +1,3 @@
+transaction_id,business_id,transaction_date,description,transaction_type,category,amount,payment_method,counterparty_id,balance_after_transaction
+TXN_SAMPLE_001,SME001,2027-01-05,Customer payment for INV_SAMPLE_01,Credit,Sales Revenue,125000.00,NEFT,CUST001,1462821.49
+TXN_SAMPLE_002,SME001,2027-01-10,Office and premises rent,Debit,Rent,63500.00,Cheque,VEND0271,1399321.49
