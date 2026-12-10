@@ -117,6 +117,14 @@ def test_normalize_database_url_for_cloud_postgres() -> None:
         == "postgresql+psycopg://u:p@host/db"
     )
     assert (
+        _normalize_database_url("psql 'postgresql://u:p@host/db?sslmode=require'")
+        == "postgresql+psycopg://u:p@host/db?sslmode=require"
+    )
+    assert (
+        _normalize_database_url('"postgresql://u:p@host/db"')
+        == "postgresql+psycopg://u:p@host/db"
+    )
+    assert (
         _normalize_database_url("postgresql+psycopg://u:p@host/db")
         == "postgresql+psycopg://u:p@host/db"
     )

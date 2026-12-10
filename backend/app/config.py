@@ -34,8 +34,11 @@ class Settings:
 
 
 def _normalize_database_url(url: str) -> str:
-    """Normalize postgres:// or postgresql:// URLs to SQLAlchemy's psycopg v3 dialect."""
+    """Normalize pasted cloud Postgres URLs (quotes, psql prefix, postgres://) for psycopg v3."""
     cleaned = url.strip()
+    if cleaned.lower().startswith("psql "):
+        cleaned = cleaned[5:].strip()
+    cleaned = cleaned.strip("'\"").strip()
     if cleaned.startswith("postgres://"):
         return "postgresql+psycopg://" + cleaned[len("postgres://") :]
     if cleaned.startswith("postgresql://"):
